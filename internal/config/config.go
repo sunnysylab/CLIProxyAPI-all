@@ -209,6 +209,12 @@ type QuotaExceeded struct {
 	// AntigravityCredits indicates whether to retry Antigravity quota_exhausted 429s once
 	// on the same credential with enabledCreditTypes=["GOOGLE_ONE_AI"].
 	AntigravityCredits bool `yaml:"antigravity-credits" json:"antigravity-credits"`
+
+	// AntigravityCreditsThreshold controls when credits are activated based on pool exhaustion ratio.
+	// 0 (default): activate credits on first QUOTA_EXHAUSTED (backward compatible).
+	// 0.8: only activate when 80% of known auths for the model are exhausted.
+	// 1.0: only activate when all known auths are exhausted.
+	AntigravityCreditsThreshold float64 `yaml:"antigravity-credits-threshold" json:"antigravity-credits-threshold"`
 }
 
 // RoutingConfig configures how credentials are selected for requests.
